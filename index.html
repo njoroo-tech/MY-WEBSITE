@@ -295,6 +295,11 @@ footer a:hover{text-decoration:underline}
 <h3>Institutional Brochure &amp; Print Design</h3>
 <p>Tri-fold promotional brochure designed for Kite Institute showcasing accounting, computer, and capacity-building courses.</p>
 </article>
+<article class="card project-card">
+<img src="./assets/HOLI.jpg" data-candidates="./assets/HOLI.jpg,./HOLI.jpg,https://njoroo-tech.github.io/all-ict-services-website/assets/HOLI.jpg" data-fallback="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" data-svg-label="Digital Skills Holiday Promo" alt="Kite Institute Digital Skills Holiday Offer Flyer" class="project-img">
+<h3>Digital Skills Holiday Campaign Flyer</h3>
+<p>Promotional flyer for Kite Institute covering online essentials, documentation, spreadsheets, presentations, and databases.</p>
+</article>
 </div>
 </div>
 </section>
@@ -461,218 +466,242 @@ footer a:hover{text-decoration:underline}
     "Computer Repair & IT Support",
     "LAN & Wi-Fi Network Setup",
     "Sage, QuickBooks, SPSS & STATA Training",
-    "Websites, Databases & CBET ICT Solutions"
+    "Web Systems, CAD & TVET/CBET Coaching"
   ];
-  const typedRoleEl=document.getElementById("typedRole");
-  if(typedRoleEl){
-    let roleIndex=0,charIndex=0,deleting=false;
-    function tickTyping(){
-      const current=roles[roleIndex];
+  const typedEl=document.getElementById("typedRole");
+  if(typedEl&&!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+    let roleIdx=0,charIdx=0,deleting=false;
+    function tick(){
+      const current=roles[roleIdx];
       if(!deleting){
-        charIndex++;
-        typedRoleEl.textContent=current.slice(0,charIndex);
-        if(charIndex===current.length){deleting=true;setTimeout(tickTyping,1600);return;}
-        setTimeout(tickTyping,60);
+        charIdx++;
+        typedEl.textContent=current.slice(0,charIdx);
+        if(charIdx===current.length){deleting=true;setTimeout(tick,1700);return;}
+        setTimeout(tick,65);
       }else{
-        charIndex--;
-        typedRoleEl.textContent=current.slice(0,charIndex);
-        if(charIndex===0){deleting=false;roleIndex=(roleIndex+1)%roles.length;setTimeout(tickTyping,320);return;}
-        setTimeout(tickTyping,35);
+        charIdx--;
+        typedEl.textContent=current.slice(0,charIdx);
+        if(charIdx===0){deleting=false;roleIdx=(roleIdx+1)%roles.length;setTimeout(tick,350);return;}
+        setTimeout(tick,35);
       }
     }
-    tickTyping();
+    tick();
+  }else if(typedEl){
+    typedEl.textContent=roles[0];
   }
 
-  function makeSvgPlaceholder(label){
-    const safeLabel=String(label||"ICT Solutions").replace(/[<>&"]/g,"");
-    const svg=`<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><rect width="800" height="450" fill="#023e8a"/><text x="400" y="235" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="32" font-weight="700">${safeLabel}</text></svg>`;
+  function buildSvgFallback(label){
+    const safe=String(label||"ICT Solutions").replace(/[<>&"]/g,"");
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#03045e"/><stop offset="100%" stop-color="#0077b6"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="32" font-weight="700">'+safe+'</text></svg>';
     return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
   }
 
   document.querySelectorAll("img[data-candidates]").forEach(function(img){
-    const rawCandidates=(img.getAttribute("data-candidates")||"").split(",").map(s=>s.trim()).filter(Boolean);
+    const raw=(img.getAttribute("data-candidates")||"").split(",").map(function(s){return s.trim();}).filter(Boolean);
     const fallback=img.getAttribute("data-fallback")||"";
-    const svgLabel=img.getAttribute("data-svg-label")||img.alt||"ICT Solutions";
-    const queue=[...rawCandidates];
+    const svgFallback=buildSvgFallback(img.getAttribute("data-svg-label")||img.alt);
+    const queue=raw.slice();
     if(fallback)queue.push(fallback);
-    let idx=0;
+    queue.push(svgFallback);
 
-    img.addEventListener("error",function(){
-      if(idx<queue.length){
-        img.src=queue[idx++];
-      }else if(!img.dataset.svgApplied){
-        img.dataset.svgApplied="1";
-        img.src=makeSvgPlaceholder(svgLabel);
+    let idx=0;
+    function tryNext(){
+      if(idx>=queue.length)return;
+      const nextSrc=queue[idx++];
+      if(img.getAttribute("src")!==nextSrc){
+        img.src=nextSrc;
       }
-    });
+    }
+    img.addEventListener("error",tryNext);
+    if(img.complete&&img.naturalWidth===0)tryNext();
+    if(img.id==="trainingSupportPhoto"){
+      const note=document.getElementById("ddImgDebugNote");
+      img.addEventListener("load",function(){
+        if(note)note.textContent="Loaded: "+img.currentSrc.split("/").pop().split("?")[0];
+      });
+    }
   });
 
-  const slides=document.querySelectorAll("#heroSlideshow .slide-img");
-  const dots=document.querySelectorAll("#slideDots .dot");
+  const slides=Array.from(document.querySelectorAll("#heroSlideshow .slide-img"));
+  const dots=Array.from(document.querySelectorAll("#slideDots .dot"));
   const prevBtn=document.getElementById("prevSlide");
   const nextBtn=document.getElementById("nextSlide");
   let slideIdx=0,slideTimer=null;
 
-  function showSlide(index){
+  function showSlide(n){
     if(!slides.length)return;
-    slideIdx=(index+slides.length)%slides.length;
-    slides.forEach((s,i)=>s.classList.toggle("active",i===slideIdx));
-    dots.forEach((d,i)=>{
+    slideIdx=(n+slides.length)%slides.length;
+    slides.forEach(function(s,i){s.classList.toggle("active",i===slideIdx);});
+    dots.forEach(function(d,i){
       const active=i===slideIdx;
       d.classList.toggle("active",active);
       d.setAttribute("aria-current",active?"true":"false");
     });
   }
-
-  function restartSlideshow(){
-    clearInterval(slideTimer);
-    slideTimer=setInterval(()=>showSlide(slideIdx+1),4500);
+  function startAuto(){
+    stopAuto();
+    if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){
+      slideTimer=setInterval(function(){showSlide(slideIdx+1);},4500);
+    }
   }
-
-  if(prevBtn)prevBtn.addEventListener("click",()=>{showSlide(slideIdx-1);restartSlideshow();});
-  if(nextBtn)nextBtn.addEventListener("click",()=>{showSlide(slideIdx+1);restartSlideshow();});
-  dots.forEach(dot=>{
-    dot.addEventListener("click",()=>{
-      const target=Number(dot.getAttribute("data-index")||0);
-      showSlide(target);
-      restartSlideshow();
+  function stopAuto(){if(slideTimer){clearInterval(slideTimer);slideTimer=null;}}
+  if(prevBtn)prevBtn.addEventListener("click",function(){showSlide(slideIdx-1);startAuto();});
+  if(nextBtn)nextBtn.addEventListener("click",function(){showSlide(slideIdx+1);startAuto();});
+  dots.forEach(function(dot){
+    dot.addEventListener("click",function(){
+      showSlide(Number(dot.getAttribute("data-index")||0));
+      startAuto();
     });
   });
-  restartSlideshow();
+  const slideshowEl=document.getElementById("heroSlideshow");
+  if(slideshowEl){
+    slideshowEl.addEventListener("mouseenter",stopAuto);
+    slideshowEl.addEventListener("mouseleave",startAuto);
+  }
+  startAuto();
 
   const filterBtns=document.querySelectorAll(".filter-btn");
   const serviceCards=document.querySelectorAll("#servicesGrid .card");
-  filterBtns.forEach(btn=>{
-    btn.addEventListener("click",()=>{
+  filterBtns.forEach(function(btn){
+    btn.addEventListener("click",function(){
       const filter=btn.getAttribute("data-filter")||"all";
-      filterBtns.forEach(b=>b.classList.toggle("active",b===btn));
-      serviceCards.forEach(card=>{
+      filterBtns.forEach(function(b){b.classList.toggle("active",b===btn);});
+      serviceCards.forEach(function(card){
         const cat=card.getAttribute("data-category");
         card.classList.toggle("hidden",filter!=="all"&&cat!==filter);
       });
     });
   });
 
+  const VALID_CODES=["HN-PAID-2026","NDUNGU-CLIENT-2026"];
   const packageSelect=document.getElementById("packageSelect");
-  const metaFile=document.getElementById("metaFile");
-  const metaSize=document.getElementById("metaSize");
-  const metaOs=document.getElementById("metaOs");
   const accessCodeInput=document.getElementById("clientAccessCode");
-  const verifyBtn=document.getElementById("verifyAccessBtn");
-  const downloadBtn=document.getElementById("downloadPackageBtn");
+  const verifyAccessBtn=document.getElementById("verifyAccessBtn");
+  const downloadPackageBtn=document.getElementById("downloadPackageBtn");
   const accessBadge=document.getElementById("accessBadge");
-  const downloadForm=document.getElementById("clientDownloadForm");
   const downloadStatus=document.getElementById("downloadStatus");
-
-  const validAccessCodes=new Set(["HN-PAID-2026","NDUNGU-CLIENT-2026","ICT-VERIFIED-2026"]);
-  let unlockedUrl="";
-  let unlockedFile="";
+  const downloadForm=document.getElementById("clientDownloadForm");
+  let isUnlocked=false;
 
   function updatePackageMeta(){
     if(!packageSelect)return;
     const opt=packageSelect.options[packageSelect.selectedIndex];
     if(!opt)return;
-    if(metaFile)metaFile.textContent=opt.getAttribute("data-file")||"—";
-    if(metaSize)metaSize.textContent=opt.getAttribute("data-size")||"—";
-    if(metaOs)metaOs.textContent=opt.getAttribute("data-os")||"—";
-    if(downloadBtn&&!downloadBtn.disabled){
-      unlockedUrl=opt.getAttribute("data-url")||"";
-      unlockedFile=opt.getAttribute("data-file")||"package";
+    document.getElementById("metaFile").textContent=opt.getAttribute("data-file")||"Package";
+    document.getElementById("metaSize").textContent=opt.getAttribute("data-size")||"N/A";
+    document.getElementById("metaOs").textContent=opt.getAttribute("data-os")||"Windows";
+  }
+  function setLockedState(){
+    isUnlocked=false;
+    if(downloadPackageBtn)downloadPackageBtn.disabled=true;
+    if(accessBadge){
+      accessBadge.className="status-pill locked";
+      accessBadge.textContent="Locked — Payment Access Required";
     }
   }
-
-  function setDownloadStatus(msg,isError){
-    if(!downloadStatus)return;
-    downloadStatus.textContent=msg;
-    downloadStatus.classList.toggle("error",Boolean(isError));
-    downloadStatus.style.display=msg?"block":"none";
+  if(packageSelect){
+    packageSelect.addEventListener("change",function(){
+      updatePackageMeta();
+      if(isUnlocked&&downloadStatus){
+        downloadStatus.style.display="block";
+        downloadStatus.classList.remove("error");
+        downloadStatus.textContent="Package updated. Click Download Package to proceed.";
+      }
+    });
+    updatePackageMeta();
   }
-
-  if(packageSelect)packageSelect.addEventListener("change",updatePackageMeta);
-
-  if(verifyBtn){
-    verifyBtn.addEventListener("click",()=>{
-      const code=(accessCodeInput?.value||"").trim().toUpperCase();
-      const opt=packageSelect?.options[packageSelect.selectedIndex];
-      if(validAccessCodes.has(code)){
-        unlockedUrl=opt?.getAttribute("data-url")||"";
-        unlockedFile=opt?.getAttribute("data-file")||"package";
-        if(downloadBtn)downloadBtn.disabled=false;
+  if(accessCodeInput){
+    accessCodeInput.addEventListener("input",function(){
+      if(isUnlocked)setLockedState();
+    });
+  }
+  if(verifyAccessBtn&&accessCodeInput){
+    verifyAccessBtn.addEventListener("click",function(){
+      const code=accessCodeInput.value.trim().toUpperCase();
+      if(!code){
+        downloadStatus.style.display="block";
+        downloadStatus.classList.add("error");
+        downloadStatus.textContent="Please enter your client access code first.";
+        setLockedState();
+        return;
+      }
+      if(VALID_CODES.includes(code)){
+        isUnlocked=true;
+        if(downloadPackageBtn)downloadPackageBtn.disabled=false;
         if(accessBadge){
-          accessBadge.textContent="Unlocked — Access Verified";
           accessBadge.className="status-pill unlocked";
+          accessBadge.textContent="Unlocked — Access Verified";
         }
-        setDownloadStatus(`Access verified for ${unlockedFile}. Click "Download Package" to begin.`,false);
+        downloadStatus.style.display="block";
+        downloadStatus.classList.remove("error");
+        downloadStatus.textContent="Access code verified. Your download is now unlocked.";
       }else{
-        if(downloadBtn)downloadBtn.disabled=true;
-        if(accessBadge){
-          accessBadge.textContent="Locked — Payment Access Required";
-          accessBadge.className="status-pill locked";
-        }
-        setDownloadStatus("Invalid or unverified access code. Request a valid code via WhatsApp after payment confirmation.",true);
+        setLockedState();
+        downloadStatus.style.display="block";
+        downloadStatus.classList.add("error");
+        downloadStatus.textContent="Invalid access code. Please confirm payment or request a code via WhatsApp.";
       }
     });
   }
-
   if(downloadForm){
-    downloadForm.addEventListener("submit",e=>{
+    downloadForm.addEventListener("submit",function(e){
       e.preventDefault();
-      if(!unlockedUrl||downloadBtn?.disabled){
-        setDownloadStatus("Please enter a valid access code and click Verify & Unlock first.",true);
+      if(!isUnlocked){
+        downloadStatus.style.display="block";
+        downloadStatus.classList.add("error");
+        downloadStatus.textContent="Verify a valid client access code before downloading.";
         return;
       }
-      setDownloadStatus(`Starting download for ${unlockedFile}...`,false);
-      window.open(unlockedUrl,"_blank","noopener,noreferrer");
+      const opt=packageSelect.options[packageSelect.selectedIndex];
+      const url=opt?opt.getAttribute("data-url"):"";
+      const file=opt?opt.getAttribute("data-file"):"package";
+      downloadStatus.style.display="block";
+      downloadStatus.classList.remove("error");
+      downloadStatus.textContent="Starting download for "+file+"...";
+      if(url)window.open(url,"_blank","noopener,noreferrer");
     });
   }
 
   const contactForm=document.getElementById("contactForm");
-  const emailFallbackBtn=document.getElementById("emailFallbackBtn");
   const contactStatus=document.getElementById("contactStatus");
-  const whatsappNumber="254705976233";
-  const contactEmail="harrisonndungu@example.com";
+  const emailFallbackBtn=document.getElementById("emailFallbackBtn");
+  const WHATSAPP_NUMBER="254705976233";
 
-  function setContactStatus(msg,isError){
-    if(!contactStatus)return;
-    contactStatus.textContent=msg;
-    contactStatus.classList.toggle("error",Boolean(isError));
-    contactStatus.style.display=msg?"block":"none";
+  function buildMessage(){
+    const name=document.getElementById("clientName").value.trim();
+    const contact=document.getElementById("clientContact").value.trim();
+    const topic=document.getElementById("serviceTopic").value;
+    const msg=document.getElementById("clientMessage").value.trim();
+    if(!name||!contact||!msg){
+      contactStatus.style.display="block";
+      contactStatus.classList.add("error");
+      contactStatus.textContent="Please fill in your name, phone/email, and project details.";
+      return null;
+    }
+    contactStatus.style.display="none";
+    contactStatus.classList.remove("error");
+    return {name:name,contact:contact,topic:topic,msg:msg};
   }
-
-  function buildInquiryText(){
-    const name=(document.getElementById("clientName")?.value||"").trim();
-    const contact=(document.getElementById("clientContact")?.value||"").trim();
-    const topic=(document.getElementById("serviceTopic")?.value||"").trim();
-    const message=(document.getElementById("clientMessage")?.value||"").trim();
-    return {name,contact,topic,message};
-  }
-
   if(contactForm){
-    contactForm.addEventListener("submit",e=>{
+    contactForm.addEventListener("submit",function(e){
       e.preventDefault();
-      const {name,contact,topic,message}=buildInquiryText();
-      if(!name||!contact||!message){
-        setContactStatus("Please fill in your name, contact details, and project/support message.",true);
-        return;
-      }
-      const text=`Hello Harrison, my name is ${name} (${contact}). Service needed: ${topic}. Details: ${message}`;
-      const url=`https://wa.me/${whatsappNumber}?text=${encodeURIComponent(text)}`;
-      setContactStatus("Opening WhatsApp with your pre-filled inquiry...",false);
-      window.open(url,"_blank","noopener,noreferrer");
+      const data=buildMessage();
+      if(!data)return;
+      const text="Hello Harrison, my name is "+data.name+" ("+data.contact+"). Service: "+data.topic+". Details: "+data.msg;
+      window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
+      contactStatus.style.display="block";
+      contactStatus.textContent="Opening WhatsApp with your pre-filled inquiry...";
     });
   }
-
   if(emailFallbackBtn){
-    emailFallbackBtn.addEventListener("click",()=>{
-      const {name,contact,topic,message}=buildInquiryText();
-      if(!name||!contact||!message){
-        setContactStatus("Please fill in your name, contact details, and project/support message.",true);
-        return;
-      }
-      const subject=`ICT Inquiry: ${topic} — ${name}`;
-      const body=`Name: ${name}\nContact: ${contact}\nService: ${topic}\n\nDetails:\n${message}`;
-      setContactStatus("Opening your email client...",false);
-      window.location.href=`mailto:${contactEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    emailFallbackBtn.addEventListener("click",function(){
+      const data=buildMessage();
+      if(!data)return;
+      const subject="ICT Inquiry: "+data.topic+" — "+data.name;
+      const body="Name: "+data.name+"\nContact: "+data.contact+"\nService: "+data.topic+"\n\nDetails:\n"+data.msg;
+      window.location.href="mailto:harrison.ndungu@example.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
+      contactStatus.style.display="block";
+      contactStatus.textContent="Opening your email client...";
     });
   }
 })();
