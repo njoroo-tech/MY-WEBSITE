@@ -14,6 +14,7 @@ html{scroll-behavior:smooth;box-sizing:border-box}
 body{margin:0;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;color:#1e293b;background:#f8fafc;line-height:1.5;overflow-x:hidden}
 img{display:block;max-width:100%}
 .card.hidden{display:none}
+.scroll-progress{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,#00b4d8,#25D366);z-index:2000;transition:width .1s linear}
 .site-header{position:sticky;top:0;z-index:1000;background:linear-gradient(135deg,rgba(3,4,94,.96) 0%,rgba(2,62,138,.96) 100%);backdrop-filter:blur(10px);box-shadow:0 4px 16px rgba(0,0,0,.22);border-bottom:2px solid rgba(0,180,216,.35)}
 .site-header .nav{display:flex;align-items:center;justify-content:space-between;padding:.65rem 1.25rem;max-width:1200px;margin:0 auto;position:relative}
 .site-header .brand{font-size:1.35rem;font-weight:800;color:#fff;text-decoration:none;letter-spacing:.4px;transition:transform .2s ease}
@@ -43,24 +44,27 @@ img{display:block;max-width:100%}
 .top-banner .intro{font-size:1rem;color:#f1f5f9;font-weight:500;margin:0}
 .profile-wrapper{position:relative;width:145px;height:145px;margin:0 auto .75rem}
 .profile-photo{width:145px;height:145px;border-radius:50%;object-fit:cover;object-position:center 15%;border:4px solid #fff;background:#023e8a;box-shadow:0 6px 18px rgba(0,0,0,.35);transition:transform .25s ease,border-color .25s ease}
-.profile-wrapper:hover .profile-photo{transform:scale(1.03);border-color:#00b4d8}
+.profile-wrapper:hover .profile-photo{transform:scale(1.04);border-color:#00b4d8}
 .hero{background:linear-gradient(rgba(255,255,255,.95),rgba(248,250,252,.97))}
 .hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:2rem;align-items:center}
 .hero-copy h2{font-size:2.15rem;color:#03045e;margin:.25rem 0 .65rem;line-height:1.2}
 .hero-copy p{margin:0}
 .actions{display:flex;gap:.65rem;margin:1.1rem 0;flex-wrap:wrap}
 .button{background:#023e8a;color:#fff;padding:.65rem 1.15rem;border-radius:6px;text-decoration:none;font-weight:600;border:none;cursor:pointer;display:inline-flex;align-items:center;gap:.4rem;font-size:.92rem;font-family:inherit;box-shadow:0 3px 10px rgba(2,62,138,.28);transition:all .2s ease}
-.button:hover:not(:disabled){background:#0077b6;transform:translateY(-1px)}
+.button:hover:not(:disabled){background:#0077b6;transform:translateY(-2px)}
 .button:disabled{opacity:.55;cursor:not-allowed;box-shadow:none}
 .button-whatsapp{background:#25D366;color:#fff;box-shadow:0 3px 10px rgba(37,211,102,.32)}
 .button-whatsapp:hover:not(:disabled){background:#1ebe5d}
 .button-outline{background:transparent;border:2px solid #023e8a;color:#023e8a;box-shadow:none}
 .button-outline:hover:not(:disabled){background:#023e8a;color:#fff}
+.button-sm{padding:.42rem .85rem;font-size:.82rem;margin-top:.85rem}
 .quick-facts{display:flex;gap:.5rem;font-size:.82rem;font-weight:600;color:#475569;flex-wrap:wrap}
-.quick-facts span{background:#e0f2fe;color:#0369a1;padding:.22rem .65rem;border-radius:999px}
+.quick-facts span{background:#e0f2fe;color:#0369a1;padding:.22rem .65rem;border-radius:999px;transition:transform .2s ease,background .2s ease}
+.quick-facts span:hover{transform:translateY(-1px);background:#bae6fd}
 .slideshow-container{position:relative;width:100%;height:320px;border-radius:12px;overflow:hidden;box-shadow:0 10px 24px rgba(3,4,94,.18);background:#03045e;border:2px solid rgba(0,180,216,.35)}
 .slide-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 20%;opacity:0;transform:scale(1.03);transition:opacity .65s ease,transform 1.6s ease;pointer-events:none}
 .slide-img.active{opacity:1;transform:scale(1)}
+.slide-caption{position:absolute;left:12px;bottom:38px;background:rgba(3,4,94,.78);color:#fff;padding:.3rem .7rem;border-radius:6px;font-size:.78rem;font-weight:600;z-index:10;border:1px solid rgba(0,180,216,.4)}
 .slide-btn{position:absolute;top:50%;transform:translateY(-50%);background:rgba(3,4,94,.65);color:#fff;border:1px solid rgba(255,255,255,.3);width:34px;height:34px;border-radius:50%;font-size:.95rem;cursor:pointer;z-index:10;display:flex;align-items:center;justify-content:center;transition:background .2s,transform .2s}
 .slide-btn:hover{background:#00b4d8;transform:translateY(-50%) scale(1.08)}
 .slide-btn.prev{left:10px}
@@ -68,26 +72,58 @@ img{display:block;max-width:100%}
 .slide-dots{position:absolute;bottom:10px;left:50%;transform:translateX(-50%);display:flex;gap:6px;z-index:10;background:rgba(0,0,0,.35);padding:4px 8px;border-radius:999px}
 .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5);border:none;cursor:pointer;padding:0;transition:all .2s ease}
 .dot.active{background:#00b4d8;transform:scale(1.2)}
-.filter-bar{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1.35rem}
+
+/* Services controls */
+.services-toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem}
+.filter-bar{display:flex;gap:.55rem;flex-wrap:wrap}
 .filter-btn{background:#fff;color:#03045e;border:1.5px solid #cbd5e1;padding:.42rem .95rem;border-radius:999px;font-weight:600;font-size:.88rem;cursor:pointer;transition:all .2s ease}
 .filter-btn:hover{border-color:#0077b6;color:#0077b6}
 .filter-btn.active{background:#023e8a;color:#fff;border-color:#023e8a}
+.service-search-wrap{position:relative;min-width:250px;flex:1;max-width:320px}
+.service-search-wrap input{margin:0;padding:.48rem .85rem;border-radius:999px;border:1.5px solid #cbd5e1;font-size:.88rem}
+.empty-filter-msg{display:none;text-align:center;padding:1.5rem;background:#fff;border-radius:10px;border:1px dashed #94a3b8;color:#475569;font-weight:600}
+
 .cards{display:grid;gap:1.15rem}
 .cards.three{grid-template-columns:repeat(auto-fit,minmax(290px,1fr))}
 .cards.two{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
-.card{background:#fff;padding:1.45rem;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.05);border:1px solid #e2e8f0;transition:transform .25s ease,box-shadow .25s ease}
-.card:hover{transform:translateY(-3px);box-shadow:0 10px 22px rgba(3,4,94,.1);border-color:#00b4d8}
+.card{background:#fff;padding:1.45rem;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,.05);border:1px solid #e2e8f0;transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,opacity .5s ease;display:flex;flex-direction:column;justify-content:space-between}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 24px rgba(3,4,94,.12);border-color:#00b4d8}
 .card h3{color:#03045e;margin:0 0 .5rem}
 .card p{margin:0 0 .65rem}
 .card ul{padding-left:1.15rem;color:#475569;margin:0}
 .card ul li{margin-bottom:.28rem}
-.project-img{width:100%;height:165px;object-fit:cover;border-radius:8px;margin-bottom:.75rem;background:#023e8a}
-.status-pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;margin-bottom:.55rem}
+
+/* Project cards & lightbox trigger */
+.project-card{cursor:pointer;position:relative}
+.project-img-wrap{position:relative;overflow:hidden;border-radius:8px;margin-bottom:.75rem;background:#023e8a}
+.project-img{width:100%;height:175px;object-fit:cover;transition:transform .35s ease}
+.project-card:hover .project-img{transform:scale(1.05)}
+.zoom-badge{position:absolute;right:8px;bottom:8px;background:rgba(3,4,94,.82);color:#fff;font-size:.74rem;font-weight:700;padding:.22rem .55rem;border-radius:5px;border:1px solid rgba(0,180,216,.5)}
+
+/* Lightbox Modal */
+.lightbox-modal{position:fixed;inset:0;background:rgba(2,6,23,.85);backdrop-filter:blur(4px);z-index:3000;display:none;align-items:center;justify-content:center;padding:1rem}
+.lightbox-modal.open{display:flex}
+.lightbox-dialog{background:#fff;max-width:760px;width:100%;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:popIn .22s ease}
+@keyframes popIn{from{opacity:0;transform:scale(.95)}to{opacity:1;transform:scale(1)}}
+.lightbox-img{width:100%;max-height:62vh;object-fit:contain;background:#0f172a}
+.lightbox-body{padding:1.15rem 1.35rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.lightbox-body h3{margin:0 0 .25rem;color:#03045e}
+.lightbox-body p{margin:0;color:#475569;font-size:.92rem}
+.lightbox-actions{display:flex;gap:.55rem}
+
+.status-pill{display:inline-flex;align-items:center;gap:.3rem;font-size:.78rem;font-weight:700;padding:.22rem .65rem;border-radius:999px;margin-bottom:.55rem;width:fit-content}
 .status-pill.locked{background:#fef3c7;color:#92400e;border:1px solid #fcd34d}
 .status-pill.unlocked{background:#dcfce7;color:#15803d;border:1px solid #86efac}
 .download-meta{font-size:.86rem;color:#475569;background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:.6rem .85rem;margin:.75rem 0}
 .download-meta p{margin:.15rem 0}
 .helper-note{font-size:.82rem;color:#64748b;margin:.55rem 0 0}
+
+/* Stats counter bar */
+.stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin-top:1.25rem}
+.stat-box{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:.95rem .75rem;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.stat-num{font-size:1.65rem;font-weight:800;color:#023e8a;line-height:1.1}
+.stat-label{font-size:.78rem;font-weight:600;color:#475569;margin-top:.25rem}
+
 .about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem;align-items:start}
 .about-grid p{margin:0 0 .75rem}
 .why-choose-box{width:100%;height:230px;border-radius:8px;overflow:hidden;margin-bottom:.9rem;background:#03045e;box-shadow:0 6px 14px rgba(0,0,0,.1)}
@@ -96,6 +132,7 @@ img{display:block;max-width:100%}
 .about-panel h3{color:#03045e;margin:0 0 .45rem}
 .about-panel ul{padding-left:1.15rem;color:#475569;margin:0}
 .about-panel ul li{margin-bottom:.28rem}
+
 .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.35rem}
 .contact-card{background:#fff;padding:1.45rem;border-radius:10px;border:1px solid #e2e8f0;box-shadow:0 3px 10px rgba(0,0,0,.05)}
 .contact-card h3{color:#03045e;margin:0 0 .5rem}
@@ -104,6 +141,12 @@ img{display:block;max-width:100%}
 .contact-card a:hover{text-decoration:underline}
 .whatsapp-badge{display:inline-flex;align-items:center;gap:.35rem;background:#dcfce7;color:#15803d!important;padding:.4rem .8rem;border-radius:6px;font-weight:700;font-size:.88rem;margin-top:.3rem;border:1px solid #86efac}
 .whatsapp-badge:hover{background:#bbf7d0;text-decoration:none!important}
+
+/* Quick Estimator Box */
+.estimator-box{margin-top:1.15rem;padding:1rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px}
+.estimator-box h4{margin:0 0 .5rem;color:#03045e;font-size:.96rem}
+.estimate-result{background:#e0f2fe;color:#0369a1;padding:.55rem .75rem;border-radius:6px;font-weight:700;font-size:.88rem;margin-top:.25rem}
+
 label{display:block;font-weight:600;margin-bottom:.22rem;color:#1e293b;font-size:.88rem}
 input,select,textarea{width:100%;padding:.6rem .7rem;margin-bottom:.75rem;border:1px solid #cbd5e1;border-radius:6px;font-family:inherit;font-size:.92rem;background:#fff;color:#1e293b}
 input:focus,select:focus,textarea:focus{outline:none;border-color:#00b4d8;box-shadow:0 0 0 3px rgba(0,180,216,.15)}
@@ -111,6 +154,15 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#00b4d8;box-sh
 .form-buttons .button{flex:1;justify-content:center;min-width:140px}
 .form-status{margin-top:.65rem;padding:.55rem .75rem;border-radius:6px;font-size:.88rem;font-weight:600;background:#dcfce7;color:#15803d;border:1px solid #86efac;display:none}
 .form-status.error{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
+
+/* Scroll reveal helper */
+.reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
+.reveal.in-view{opacity:1;transform:translateY(0)}
+
+/* Floating WhatsApp button */
+.floating-wa{position:fixed;right:18px;bottom:52px;z-index:950;background:#25D366;color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;padding:.65rem 1rem;border-radius:999px;box-shadow:0 8px 20px rgba(37,211,102,.42);display:inline-flex;align-items:center;gap:.4rem;transition:transform .2s ease,background .2s ease}
+.floating-wa:hover{background:#1ebe5d;transform:translateY(-2px) scale(1.02)}
+
 .announcement-banner-bottom{background:linear-gradient(90deg,#023e8a,#0077b6,#03045e);color:#fff;padding:.48rem 0;font-weight:600;font-size:.88rem;border-top:2px solid rgba(255,255,255,.25);overflow:hidden;white-space:nowrap}
 .ticker-track{display:inline-block;padding-left:100%;animation:ticker-scroll 26s linear infinite}
 .announcement-banner-bottom:hover .ticker-track{animation-play-state:paused}
@@ -122,6 +174,7 @@ footer a{color:#fff;text-decoration:none;font-weight:600}
 footer a:hover{text-decoration:underline}
 @media(max-width:768px){
   .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr;gap:1.25rem}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
   .menu-toggle{display:block}
   .nav-links{display:none;flex-direction:column;position:absolute;top:100%;left:0;right:0;background:#03045e;padding:.75rem 1.25rem;border-bottom:2px solid #00b4d8;box-shadow:0 10px 20px rgba(0,0,0,.3);align-items:stretch;gap:.35rem}
   .nav-links.open{display:flex}
@@ -130,15 +183,18 @@ footer a:hover{text-decoration:underline}
   .section{padding:2.15rem 0}
   .top-banner{padding:2.5rem 1rem}
   .top-banner h1{font-size:2.1rem}
+  .service-search-wrap{max-width:100%;width:100%}
 }
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   .ticker-track{animation:none}
-  .slide-img,.button,.card,.nav-link{transition:none}
+  .slide-img,.button,.card,.nav-link,.reveal{transition:none;opacity:1;transform:none}
 }
 </style>
 </head>
 <body>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
 <header class="site-header">
 <nav class="container nav" aria-label="Main navigation">
 <a class="brand" href="#home">Ndungu ICT Solutions<span>.</span></a>
@@ -171,7 +227,7 @@ footer a:hover{text-decoration:underline}
 <main id="main">
 <section id="home" class="section hero">
 <div class="container hero-grid">
-<div class="hero-copy">
+<div class="hero-copy reveal">
 <p class="eyebrow">RELIABLE • FAST • PROFESSIONAL</p>
 <h2>Technology solutions tailored for your success.</h2>
 <p>We deliver comprehensive IT services, software setup, hardware maintenance, and professional software training to businesses, institutions, and individuals.</p>
@@ -184,11 +240,12 @@ footer a:hover{text-decoration:underline}
 <span>Hardware &amp; Software Support</span><span>Network Setup</span><span>Accounting &amp; Statistical Training</span>
 </div>
 </div>
-<div class="hero-media">
+<div class="hero-media reveal">
 <div class="slideshow-container" id="heroSlideshow">
-<img id="heroProfileSlide" src="./assets/hhn.jpeg" data-candidates="./assets/hhn.jpeg,./hhn.jpeg,https://njoroo-tech.github.io/all-ict-services-website/assets/hhn.jpeg" data-fallback="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80" data-svg-label="IT Support & Hardware" class="slide-img active" alt="Harrison Ndungu - ICT Specialist">
-<img src="./assets/about-photo.jpg" data-candidates="./assets/about-photo.jpg,./about-photo.jpg,https://njoroo-tech.github.io/all-ict-services-website/assets/about-photo.jpg" data-fallback="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80" data-svg-label="Software & Tech Training" class="slide-img" alt="Harrison Ndungu - Professional Consultations">
-<img src="./assets/image_e30889.jpg" data-candidates="./assets/image_e30889.jpg,./image_e30889.jpg,./assets/CC.jpeg,./CC.jpeg,https://njoroo-tech.github.io/all-ict-services-website/assets/CC.jpeg" data-fallback="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" data-svg-label="Networking & Web Systems" class="slide-img" alt="Kenya School of TVET & ICT Training">
+<img id="heroProfileSlide" src="./assets/hhn.jpeg" data-candidates="./assets/hhn.jpeg,./hhn.jpeg,https://njoroo-tech.github.io/all-ict-services-website/assets/hhn.jpeg" data-fallback="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=900&q=80" data-svg-label="IT Support & Hardware" class="slide-img active" data-caption="Harrison Ndungu — ICT Specialist & Trainer" alt="Harrison Ndungu - ICT Specialist">
+<img src="./assets/about-photo.jpg" data-candidates="./assets/about-photo.jpg,./about-photo.jpg,https://njoroo-tech.github.io/all-ict-services-website/assets/about-photo.jpg" data-fallback="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=900&q=80" data-svg-label="Software & Tech Training" class="slide-img" data-caption="Hands-On Technical & Software Training" alt="Harrison Ndungu - Professional Consultations">
+<img src="./assets/image_e30889.jpg" data-candidates="./assets/image_e30889.jpg,./image_e30889.jpg,./assets/CC.jpeg,./CC.jpeg,https://njoroo-tech.github.io/all-ict-services-website/assets/CC.jpeg" data-fallback="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80" data-svg-label="Networking & Web Systems" class="slide-img" data-caption="Institutional TVET/CBET & Enterprise Systems" alt="Kenya School of TVET & ICT Training">
+<div class="slide-caption" id="slideCaption">Harrison Ndungu — ICT Specialist &amp; Trainer</div>
 <button type="button" class="slide-btn prev" id="prevSlide" aria-label="Previous photo">❮</button>
 <button type="button" class="slide-btn next" id="nextSlide" aria-label="Next photo">❯</button>
 <div class="slide-dots" id="slideDots">
@@ -204,15 +261,22 @@ footer a:hover{text-decoration:underline}
 <section id="services" class="section container">
 <p class="eyebrow">OUR SERVICES</p>
 <h2 class="section-heading">Professional IT &amp; Technical Offerings</h2>
-<p class="section-lead">Comprehensive tech solutions for businesses, institutions, and professionals.</p>
+<p class="section-lead">Filter by category or search any software, package, or technical service below.</p>
+<div class="services-toolbar">
 <div class="filter-bar" role="group" aria-label="Filter services">
 <button type="button" class="filter-btn active" data-filter="all">All Services</button>
 <button type="button" class="filter-btn" data-filter="technical">Hardware &amp; Networking</button>
 <button type="button" class="filter-btn" data-filter="software">Software &amp; Applications</button>
 <button type="button" class="filter-btn" data-filter="training">Training &amp; Advisory</button>
 </div>
+<div class="service-search-wrap">
+<input type="search" id="serviceSearch" placeholder="Search services (e.g., SPSS, Wi-Fi, CAD)..." aria-label="Search services">
+</div>
+</div>
+<div id="emptyServicesMsg" class="empty-filter-msg">No matching services found. Try clearing your search or selecting "All Services".</div>
 <div class="cards three" id="servicesGrid">
-<article class="card" data-category="technical">
+<article class="card reveal" data-category="technical">
+<div>
 <h3>Computer Repair &amp; Maintenance</h3>
 <ul>
 <li>Hardware diagnostics and component upgrades</li>
@@ -220,8 +284,11 @@ footer a:hover{text-decoration:underline}
 <li>Laptop and desktop troubleshooting</li>
 <li>Preventive maintenance and malware removal</li>
 </ul>
+</div>
+<button type="button" class="button button-outline button-sm select-service-btn" data-service="Computer Repair & Maintenance">Request Service ↗</button>
 </article>
-<article class="card" data-category="technical">
+<article class="card reveal" data-category="technical">
+<div>
 <h3>Network Setup &amp; Configuration</h3>
 <ul>
 <li>LAN setup and structured cabling</li>
@@ -229,8 +296,11 @@ footer a:hover{text-decoration:underline}
 <li>Network security and troubleshooting</li>
 <li>Cisco Packet Tracer simulation design</li>
 </ul>
+</div>
+<button type="button" class="button button-outline button-sm select-service-btn" data-service="Network Setup & Configuration">Request Service ↗</button>
 </article>
-<article class="card" data-category="software">
+<article class="card reveal" data-category="software">
+<div>
 <h3>Software Installation</h3>
 <ul>
 <li>ArchiCAD and AutoCAD drafting software</li>
@@ -238,8 +308,11 @@ footer a:hover{text-decoration:underline}
 <li>Mobile app prototypes &amp; web apps</li>
 <li>Custom website design &amp; deployment</li>
 </ul>
+</div>
+<button type="button" class="button button-outline button-sm select-service-btn" data-service="Software Installation">Request Service ↗</button>
 </article>
-<article class="card" data-category="software">
+<article class="card reveal" data-category="software">
+<div>
 <h3>Accounting &amp; Statistical Packages</h3>
 <ul>
 <li>Sage 50 Accounts, Pastel &amp; QuickBooks training</li>
@@ -247,8 +320,11 @@ footer a:hover{text-decoration:underline}
 <li>Advanced Microsoft Excel data models</li>
 <li>Computerized record-keeping support</li>
 </ul>
+</div>
+<button type="button" class="button button-outline button-sm select-service-btn" data-service="Accounting & Statistical Packages">Request Service ↗</button>
 </article>
-<article class="card" data-category="training">
+<article class="card reveal" data-category="training">
+<div>
 <h3>TVET / CBET ICT Training</h3>
 <ul>
 <li>Competency-Based Education and Training (CBET)</li>
@@ -256,8 +332,11 @@ footer a:hover{text-decoration:underline}
 <li>Web development &amp; database fundamentals</li>
 <li>Tailored corporate &amp; institutional training</li>
 </ul>
+</div>
+<button type="button" class="button button-outline button-sm select-service-btn" data-service="TVET / CBET ICT Training">Request Service ↗</button>
 </article>
-<article class="card" data-category="training">
+<article class="card reveal" data-category="training">
+<div>
 <h3>Branding &amp; Graphic Design</h3>
 <ul>
 <li>Business cards, flyers, and brochures</li>
@@ -265,6 +344,8 @@ footer a:hover{text-decoration:underline}
 <li>Professional portfolios &amp; e-portfolios</li>
 <li>Digital marketing assets</li>
 </ul>
+</div>
+<button type="button" class="button button-outline button-sm select-service-btn" data-service="Web / System Development & Branding">Request Service ↗</button>
 </article>
 </div>
 </section>
@@ -273,32 +354,57 @@ footer a:hover{text-decoration:underline}
 <div class="container">
 <p class="eyebrow">SOLUTIONS &amp; PROJECTS</p>
 <h2 class="section-heading">Featured Technological Solutions</h2>
-<p class="section-lead">Explore examples of our custom deployments, branding materials, and project implementations.</p>
+<p class="section-lead">Click any project card below to preview full details and visuals.</p>
 <div class="cards three">
-<article class="card project-card">
+<article class="card project-card reveal" data-title="Websites & Portfolios" data-desc="Responsive, fast-loading business and institutional websites built for maximum impact.">
+<div>
+<div class="project-img-wrap">
 <img src="./assets/CC.jpeg" data-candidates="./assets/CC.jpeg,./CC.jpeg,https://njoroo-tech.github.io/all-ict-services-website/assets/CC.jpeg" data-fallback="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" data-svg-label="Websites & Portfolios" alt="Web Development" class="project-img">
+<span class="zoom-badge">Preview ⤢</span>
+</div>
 <h3>Websites &amp; Portfolios</h3>
 <p>Responsive, fast-loading business and institutional websites built for maximum impact.</p>
+</div>
 </article>
-<article class="card project-card">
+<article class="card project-card reveal" data-title="Management Systems" data-desc="Custom library and school management databases built in Python, SQL, and PHP.">
+<div>
+<div class="project-img-wrap">
 <img src="./assets/project-showcase.jpg" data-candidates="./assets/project-showcase.jpg,./project-showcase.jpg,https://njoroo-tech.github.io/all-ict-services-website/assets/project-showcase.jpg" data-fallback="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" data-svg-label="Management Systems" alt="Database Systems" class="project-img">
+<span class="zoom-badge">Preview ⤢</span>
+</div>
 <h3>Management Systems</h3>
 <p>Custom library and school management databases built in Python, SQL, and PHP.</p>
+</div>
 </article>
-<article class="card project-card">
+<article class="card project-card reveal" data-title="Office Networking" data-desc="Reliable wired and wireless network deployments to keep your business connected.">
+<div>
+<div class="project-img-wrap">
 <img src="./assets/network-setup.jpg" data-candidates="./assets/network-setup.jpg,./network-setup.jpg,https://njoroo-tech.github.io/all-ict-services-website/assets/network-setup.jpg" data-fallback="https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=800&q=80" data-svg-label="Office Networking" alt="Network Setup" class="project-img">
+<span class="zoom-badge">Preview ⤢</span>
+</div>
 <h3>Office Networking</h3>
 <p>Reliable wired and wireless network deployments to keep your business connected.</p>
+</div>
 </article>
-<article class="card project-card">
+<article class="card project-card reveal" data-title="Institutional Brochure & Print Design" data-desc="Tri-fold promotional brochure designed for Kite Institute showcasing accounting, computer, and capacity-building courses.">
+<div>
+<div class="project-img-wrap">
 <img src="./assets/BROCHURE EXAMPLE_3.jpg" data-candidates="./assets/BROCHURE EXAMPLE_3.jpg,./BROCHURE EXAMPLE_3.jpg,https://njoroo-tech.github.io/all-ict-services-website/assets/BROCHURE%20EXAMPLE_3.jpg" data-fallback="https://images.unsplash.com/photo-1542744173-8e7e53415bb0?auto=format&fit=crop&w=800&q=80" data-svg-label="Institutional Brochure Design" alt="Kite Institute Tri-Fold Brochure Design" class="project-img">
+<span class="zoom-badge">Preview ⤢</span>
+</div>
 <h3>Institutional Brochure &amp; Print Design</h3>
 <p>Tri-fold promotional brochure designed for Kite Institute showcasing accounting, computer, and capacity-building courses.</p>
+</div>
 </article>
-<article class="card project-card">
+<article class="card project-card reveal" data-title="Digital Skills Holiday Campaign Flyer" data-desc="Promotional flyer for Kite Institute covering online essentials, documentation, spreadsheets, presentations, and databases.">
+<div>
+<div class="project-img-wrap">
 <img src="./assets/HOLI.jpg" data-candidates="./assets/HOLI.jpg,./HOLI.jpg,https://njoroo-tech.github.io/all-ict-services-website/assets/HOLI.jpg" data-fallback="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" data-svg-label="Digital Skills Holiday Promo" alt="Kite Institute Digital Skills Holiday Offer Flyer" class="project-img">
+<span class="zoom-badge">Preview ⤢</span>
+</div>
 <h3>Digital Skills Holiday Campaign Flyer</h3>
 <p>Promotional flyer for Kite Institute covering online essentials, documentation, spreadsheets, presentations, and databases.</p>
+</div>
 </article>
 </div>
 </div>
@@ -309,7 +415,8 @@ footer a:hover{text-decoration:underline}
 <h2 class="section-heading">Licensed Software &amp; Deliverable Downloads</h2>
 <p class="section-lead">Downloads are unlocked only after payment confirmation. Enter the client access code sent to you to enable your download button.</p>
 <div class="cards two">
-<div class="card">
+<div class="card reveal">
+<div>
 <span id="accessBadge" class="status-pill locked">Locked — Payment Access Required</span>
 <h3>Client Download &amp; Installer Access</h3>
 <p>Select your licensed software or file package and enter your unique client access code to unlock downloading.</p>
@@ -336,7 +443,9 @@ footer a:hover{text-decoration:underline}
 <p class="helper-note">Note: For client-side static hosting, configure your live CDN/cloud download URLs in the package options and rotate access codes per paid order.</p>
 </form>
 </div>
-<div class="card">
+</div>
+<div class="card reveal">
+<div>
 <h3>How Paid Client Access Works</h3>
 <ul>
 <li><strong>Step 1 — Request &amp; Pay:</strong> Request your required software package, training kit, or custom system build via WhatsApp or the contact form.</li>
@@ -344,6 +453,7 @@ footer a:hover{text-decoration:underline}
 <li><strong>Step 3 — Unlock &amp; Download:</strong> Enter your access code in the download portal to unlock and download your package.</li>
 <li><strong>Installation Support:</strong> Need help installing, activating, or configuring the software? Remote or on-site assistance is available.</li>
 </ul>
+</div>
 <div class="actions">
 <a class="button button-whatsapp" href="https://wa.me/254705976233?text=Hello%20Harrison,%20I%20would%20like%20to%20request%20a%20paid%20software%20package%20and%20client%20access%20code." target="_blank" rel="noopener noreferrer">Request Access Code</a>
 </div>
@@ -353,13 +463,19 @@ footer a:hover{text-decoration:underline}
 
 <section id="about" class="section section-soft">
 <div class="container about-grid">
-<div>
+<div class="reveal">
 <p class="eyebrow">ABOUT HARRISON NDUNGU</p>
 <h2 class="section-heading">Practical Technical Expertise &amp; Training</h2>
 <p>Harrison Ndungu ICT Solutions supports businesses, students, and institutions across Kenya with dependable IT support, software installation, structured networking, web and system development, and hands-on training in accounting and statistical packages.</p>
 <p>With a strong foundation in ICT and Technical Trainer Education (TVET/CBET), every engagement focuses on clear communication, practical results, and sustainable system performance.</p>
+<div class="stats-grid" id="statsGrid">
+<div class="stat-box"><div class="stat-num" data-target="150" data-suffix="+">0</div><div class="stat-label">Systems Serviced</div></div>
+<div class="stat-box"><div class="stat-num" data-target="15" data-suffix="+">0</div><div class="stat-label">Pro Software Suites</div></div>
+<div class="stat-box"><div class="stat-num" data-target="250" data-suffix="+">0</div><div class="stat-label">Trainees Coached</div></div>
+<div class="stat-box"><div class="stat-num" data-target="24" data-suffix="hr">0</div><div class="stat-label">Fast Turnaround</div></div>
 </div>
-<div>
+</div>
+<div class="reveal">
 <div class="about-panel">
 <div class="why-choose-box">
 <img id="trainingSupportPhoto" src="./assets/DD.png" data-candidates="./assets/DD.png,./DD.png,https://njoroo-tech.github.io/all-ict-services-website/assets/DD.png" data-fallback="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80" data-svg-label="Harrison Ndungu ICT Solutions Training and Support" alt="Harrison Ndungu ICT Solutions Training and Support" class="why-choose-photo">
@@ -380,17 +496,35 @@ footer a:hover{text-decoration:underline}
 <section id="contact" class="section container">
 <p class="eyebrow">GET IN TOUCH</p>
 <h2 class="section-heading">Request a Quote or Book a Session</h2>
-<p class="section-lead">Send your inquiry directly or launch a pre-filled WhatsApp message for fast response.</p>
+<p class="section-lead">Estimate your service or send a direct inquiry via WhatsApp or email.</p>
 <div class="contact-grid">
-<div class="contact-card">
+<div class="contact-card reveal">
 <h3>Direct Contact Details</h3>
 <p><strong>Specialist:</strong> Harrison Ndungu</p>
 <p><strong>Phone / WhatsApp:</strong> <a href="tel:+254705976233">+254 705 976 233</a></p>
 <p><strong>Location:</strong> Kenya (On-site &amp; Remote Support)</p>
 <p><strong>Core Focus:</strong> Computer Repair, Networking, Web &amp; Systems, Sage / QuickBooks / SPSS / STATA / Excel, TVET/CBET Training</p>
 <a class="whatsapp-badge" href="https://wa.me/254705976233?text=Hello%20Harrison,%20I%20need%20assistance%20with%20an%20ICT%20service." target="_blank" rel="noopener noreferrer">Chat Directly on WhatsApp ↗</a>
+
+<div class="estimator-box">
+<h4>Quick Service Cost Estimator (KES)</h4>
+<label for="estCategory">Select Package / Service</label>
+<select id="estCategory">
+<option value="OS / Software Installation & Optimization" data-min="1500" data-max="3500">OS / Software Installation &amp; Optimization</option>
+<option value="Hardware Diagnostics & Repair" data-min="2000" data-max="6500">Hardware Diagnostics &amp; Repair</option>
+<option value="LAN / Wi-Fi Network Setup" data-min="4500" data-max="15000">LAN / Wi-Fi Network Setup</option>
+<option value="Sage / QuickBooks / SPSS / STATA Coaching" data-min="3000" data-max="8000">Sage / QuickBooks / SPSS / STATA Coaching</option>
+<option value="Custom Website / Database System" data-min="12000" data-max="45000">Custom Website / Database System</option>
+</select>
+<label for="estMode">Delivery Mode</label>
+<select id="estMode">
+<option value="Remote Support / Online" data-mult="1">Remote Support / Online</option>
+<option value="On-Site Visit" data-mult="1.2">On-Site Visit</option>
+</select>
+<div class="estimate-result" id="estimateOutput">Estimated Range: KES 1,500 – 3,500</div>
 </div>
-<div class="contact-card">
+</div>
+<div class="contact-card reveal">
 <h3>Inquiry &amp; Quote Form</h3>
 <form id="contactForm" novalidate>
 <label for="clientName">Your Name *</label>
@@ -419,6 +553,24 @@ footer a:hover{text-decoration:underline}
 </section>
 </main>
 
+<div class="lightbox-modal" id="projectLightbox" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+<div class="lightbox-dialog">
+<img id="lightboxImg" src="" alt="" class="lightbox-img">
+<div class="lightbox-body">
+<div>
+<h3 id="lightboxTitle">Project Preview</h3>
+<p id="lightboxDesc"></p>
+</div>
+<div class="lightbox-actions">
+<a id="lightboxWaBtn" class="button button-whatsapp" href="#" target="_blank" rel="noopener noreferrer">Inquire on WhatsApp</a>
+<button type="button" id="closeLightboxBtn" class="button button-outline">Close ✕</button>
+</div>
+</div>
+</div>
+</div>
+
+<a class="floating-wa" href="https://wa.me/254705976233?text=Hello%20Harrison,%20I%20would%20like%20quick%20assistance%20with%20an%20ICT%20service." target="_blank" rel="noopener noreferrer" aria-label="Quick chat on WhatsApp">💬 WhatsApp Us</a>
+
 <div class="announcement-banner-bottom" aria-label="Service announcements">
 <div class="ticker-track">★ Harrison Ndungu ICT Solutions — Laptop &amp; Desktop Repair • LAN / Wi-Fi Setup • Web &amp; Database Systems • Sage 50, QuickBooks, SPSS, STATA &amp; Advanced Excel Training • TVET / CBET ICT Support • Call / WhatsApp +254 705 976 233 ★</div>
 </div>
@@ -435,6 +587,7 @@ footer a:hover{text-decoration:underline}
   const yearSpan=document.getElementById("yearSpan");
   if(yearSpan)yearSpan.textContent=new Date().getFullYear();
 
+  /* Mobile menu */
   const menuToggle=document.getElementById("menuToggle");
   const navLinks=document.getElementById("navLinks");
   if(menuToggle&&navLinks){
@@ -450,9 +603,15 @@ footer a:hover{text-decoration:underline}
     });
   }
 
+  /* Scroll progress bar + active nav spy */
+  const scrollProgress=document.getElementById("scrollProgress");
   const sections=document.querySelectorAll("main section[id]");
   const navItems=document.querySelectorAll(".nav-link:not(.cta-quote)");
   window.addEventListener("scroll",function(){
+    const docHeight=document.documentElement.scrollHeight-window.innerHeight;
+    if(scrollProgress&&docHeight>0){
+      scrollProgress.style.width=Math.min(100,(window.scrollY/docHeight)*100)+"%";
+    }
     let currentId="home";
     sections.forEach(function(sec){
       if(window.scrollY>=sec.offsetTop-110)currentId=sec.getAttribute("id");
@@ -462,6 +621,52 @@ footer a:hover{text-decoration:underline}
     });
   },{passive:true});
 
+  /* Scroll reveal & animated counters */
+  const revealEls=document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window){
+    const revObs=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){
+          entry.target.classList.add("in-view");
+          revObs.unobserve(entry.target);
+        }
+      });
+    },{threshold:0.12});
+    revealEls.forEach(function(el){revObs.observe(el);});
+  }else{
+    revealEls.forEach(function(el){el.classList.add("in-view");});
+  }
+
+  const statNums=document.querySelectorAll(".stat-num");
+  let statsAnimated=false;
+  function animateStats(){
+    if(statsAnimated)return;
+    statsAnimated=true;
+    statNums.forEach(function(el){
+      const target=Number(el.getAttribute("data-target")||0);
+      const suffix=el.getAttribute("data-suffix")||"";
+      const duration=1200;
+      const start=performance.now();
+      function step(now){
+        const progress=Math.min(1,(now-start)/duration);
+        const eased=1-Math.pow(1-progress,3);
+        el.textContent=Math.round(target*eased)+suffix;
+        if(progress<1)requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    });
+  }
+  const statsGrid=document.getElementById("statsGrid");
+  if(statsGrid&&"IntersectionObserver" in window){
+    const statObs=new IntersectionObserver(function(entries){
+      if(entries[0].isIntersecting){animateStats();statObs.disconnect();}
+    },{threshold:0.3});
+    statObs.observe(statsGrid);
+  }else{
+    animateStats();
+  }
+
+  /* Typewriter tagline */
   const roles=[
     "Computer Repair & IT Support",
     "LAN & Wi-Fi Network Setup",
@@ -490,6 +695,7 @@ footer a:hover{text-decoration:underline}
     typedEl.textContent=roles[0];
   }
 
+  /* Smart multi-candidate image loader */
   function buildSvgFallback(label){
     const safe=String(label||"ICT Solutions").replace(/[<>&"]/g,"");
     const svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#03045e"/><stop offset="100%" stop-color="#0077b6"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="32" font-weight="700">'+safe+'</text></svg>';
@@ -522,8 +728,10 @@ footer a:hover{text-decoration:underline}
     }
   });
 
+  /* Hero slideshow with captions */
   const slides=Array.from(document.querySelectorAll("#heroSlideshow .slide-img"));
   const dots=Array.from(document.querySelectorAll("#slideDots .dot"));
+  const slideCaption=document.getElementById("slideCaption");
   const prevBtn=document.getElementById("prevSlide");
   const nextBtn=document.getElementById("nextSlide");
   let slideIdx=0,slideTimer=null;
@@ -532,6 +740,9 @@ footer a:hover{text-decoration:underline}
     if(!slides.length)return;
     slideIdx=(n+slides.length)%slides.length;
     slides.forEach(function(s,i){s.classList.toggle("active",i===slideIdx);});
+    if(slideCaption){
+      slideCaption.textContent=slides[slideIdx].getAttribute("data-caption")||"";
+    }
     dots.forEach(function(d,i){
       const active=i===slideIdx;
       d.classList.toggle("active",active);
@@ -560,19 +771,86 @@ footer a:hover{text-decoration:underline}
   }
   startAuto();
 
+  /* Services live search + category filter + quick-select */
   const filterBtns=document.querySelectorAll(".filter-btn");
   const serviceCards=document.querySelectorAll("#servicesGrid .card");
+  const serviceSearch=document.getElementById("serviceSearch");
+  const emptyServicesMsg=document.getElementById("emptyServicesMsg");
+  let activeCategory="all";
+
+  function applyServiceFilters(){
+    const query=(serviceSearch?serviceSearch.value.trim().toLowerCase():"");
+    let visibleCount=0;
+    serviceCards.forEach(function(card){
+      const cat=card.getAttribute("data-category");
+      const text=card.textContent.toLowerCase();
+      const matchesCat=(activeCategory==="all"||cat===activeCategory);
+      const matchesQuery=(!query||text.includes(query));
+      const show=matchesCat&&matchesQuery;
+      card.classList.toggle("hidden",!show);
+      if(show)visibleCount++;
+    });
+    if(emptyServicesMsg){
+      emptyServicesMsg.style.display=visibleCount===0?"block":"none";
+    }
+  }
+
   filterBtns.forEach(function(btn){
     btn.addEventListener("click",function(){
-      const filter=btn.getAttribute("data-filter")||"all";
+      activeCategory=btn.getAttribute("data-filter")||"all";
       filterBtns.forEach(function(b){b.classList.toggle("active",b===btn);});
-      serviceCards.forEach(function(card){
-        const cat=card.getAttribute("data-category");
-        card.classList.toggle("hidden",filter!=="all"&&cat!==filter);
-      });
+      applyServiceFilters();
+    });
+  });
+  if(serviceSearch){
+    serviceSearch.addEventListener("input",applyServiceFilters);
+  }
+
+  document.querySelectorAll(".select-service-btn").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      const svc=btn.getAttribute("data-service");
+      const topicSelect=document.getElementById("serviceTopic");
+      const contactSec=document.getElementById("contact");
+      const nameInput=document.getElementById("clientName");
+      if(topicSelect&&svc)topicSelect.value=svc;
+      if(contactSec)contactSec.scrollIntoView({behavior:"smooth"});
+      if(nameInput)setTimeout(function(){nameInput.focus();},450);
     });
   });
 
+  /* Portfolio Lightbox */
+  const lightbox=document.getElementById("projectLightbox");
+  const lightboxImg=document.getElementById("lightboxImg");
+  const lightboxTitle=document.getElementById("lightboxTitle");
+  const lightboxDesc=document.getElementById("lightboxDesc");
+  const lightboxWaBtn=document.getElementById("lightboxWaBtn");
+  const closeLightboxBtn=document.getElementById("closeLightboxBtn");
+
+  document.querySelectorAll(".project-card").forEach(function(card){
+    card.addEventListener("click",function(){
+      const img=card.querySelector("img");
+      const title=card.getAttribute("data-title")||"Project";
+      const desc=card.getAttribute("data-desc")||"";
+      if(lightboxImg&&img){
+        lightboxImg.src=img.currentSrc||img.src;
+        lightboxImg.alt=title;
+      }
+      if(lightboxTitle)lightboxTitle.textContent=title;
+      if(lightboxDesc)lightboxDesc.textContent=desc;
+      if(lightboxWaBtn){
+        lightboxWaBtn.href="https://wa.me/254705976233?text="+encodeURIComponent("Hello Harrison, I saw '"+title+"' on your portfolio and would like to inquire.");
+      }
+      if(lightbox)lightbox.classList.add("open");
+    });
+  });
+  function closeLightbox(){if(lightbox)lightbox.classList.remove("open");}
+  if(closeLightboxBtn)closeLightboxBtn.addEventListener("click",closeLightbox);
+  if(lightbox){
+    lightbox.addEventListener("click",function(e){if(e.target===lightbox)closeLightbox();});
+  }
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")closeLightbox();});
+
+  /* Paid Client Portal */
   const VALID_CODES=["HN-PAID-2026","NDUNGU-CLIENT-2026"];
   const packageSelect=document.getElementById("packageSelect");
   const accessCodeInput=document.getElementById("clientAccessCode");
@@ -662,6 +940,31 @@ footer a:hover{text-decoration:underline}
     });
   }
 
+  /* Live Cost Estimator */
+  const estCategory=document.getElementById("estCategory");
+  const estMode=document.getElementById("estMode");
+  const estimateOutput=document.getElementById("estimateOutput");
+  let currentEstimateText="KES 1,500 – 3,500 (Remote Support / Online)";
+
+  function updateEstimate(){
+    if(!estCategory||!estMode||!estimateOutput)return;
+    const catOpt=estCategory.options[estCategory.selectedIndex];
+    const modeOpt=estMode.options[estMode.selectedIndex];
+    const min=Number(catOpt.getAttribute("data-min")||1500);
+    const max=Number(catOpt.getAttribute("data-max")||3500);
+    const mult=Number(modeOpt.getAttribute("data-mult")||1);
+    const adjMin=Math.round((min*mult)/100)*100;
+    const adjMax=Math.round((max*mult)/100)*100;
+    currentEstimateText="KES "+adjMin.toLocaleString()+" – "+adjMax.toLocaleString()+" ("+modeOpt.value+")";
+    estimateOutput.textContent="Estimated Range: "+currentEstimateText;
+  }
+  if(estCategory&&estMode){
+    estCategory.addEventListener("change",updateEstimate);
+    estMode.addEventListener("change",updateEstimate);
+    updateEstimate();
+  }
+
+  /* Contact Form */
   const contactForm=document.getElementById("contactForm");
   const contactStatus=document.getElementById("contactStatus");
   const emailFallbackBtn=document.getElementById("emailFallbackBtn");
@@ -687,7 +990,7 @@ footer a:hover{text-decoration:underline}
       e.preventDefault();
       const data=buildMessage();
       if(!data)return;
-      const text="Hello Harrison, my name is "+data.name+" ("+data.contact+"). Service: "+data.topic+". Details: "+data.msg;
+      const text="Hello Harrison, my name is "+data.name+" ("+data.contact+"). Service: "+data.topic+". Est. Budget: "+currentEstimateText+". Details: "+data.msg;
       window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(text),"_blank","noopener,noreferrer");
       contactStatus.style.display="block";
       contactStatus.textContent="Opening WhatsApp with your pre-filled inquiry...";
@@ -698,7 +1001,7 @@ footer a:hover{text-decoration:underline}
       const data=buildMessage();
       if(!data)return;
       const subject="ICT Inquiry: "+data.topic+" — "+data.name;
-      const body="Name: "+data.name+"\nContact: "+data.contact+"\nService: "+data.topic+"\n\nDetails:\n"+data.msg;
+      const body="Name: "+data.name+"\nContact: "+data.contact+"\nService: "+data.topic+"\nEstimated Range: "+currentEstimateText+"\n\nDetails:\n"+data.msg;
       window.location.href="mailto:harrison.ndungu@example.com?subject="+encodeURIComponent(subject)+"&body="+encodeURIComponent(body);
       contactStatus.style.display="block";
       contactStatus.textContent="Opening your email client...";
