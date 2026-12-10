@@ -73,7 +73,6 @@ img{display:block;max-width:100%}
 .dot{width:9px;height:9px;border-radius:50%;background:rgba(255,255,255,.5);border:none;cursor:pointer;padding:0;transition:all .2s ease}
 .dot.active{background:#00b4d8;transform:scale(1.2)}
 
-/* Services controls */
 .services-toolbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1.35rem}
 .filter-bar{display:flex;gap:.55rem;flex-wrap:wrap}
 .filter-btn{background:#fff;color:#03045e;border:1.5px solid #cbd5e1;padding:.42rem .95rem;border-radius:999px;font-weight:600;font-size:.88rem;cursor:pointer;transition:all .2s ease}
@@ -93,14 +92,13 @@ img{display:block;max-width:100%}
 .card ul{padding-left:1.15rem;color:#475569;margin:0}
 .card ul li{margin-bottom:.28rem}
 
-/* Project cards & lightbox trigger */
 .project-card{cursor:pointer;position:relative}
+.project-card > div{width:100%}
 .project-img-wrap{position:relative;overflow:hidden;border-radius:8px;margin-bottom:.75rem;background:#023e8a}
 .project-img{width:100%;height:175px;object-fit:cover;transition:transform .35s ease}
 .project-card:hover .project-img{transform:scale(1.05)}
 .zoom-badge{position:absolute;right:8px;bottom:8px;background:rgba(3,4,94,.82);color:#fff;font-size:.74rem;font-weight:700;padding:.22rem .55rem;border-radius:5px;border:1px solid rgba(0,180,216,.5)}
 
-/* Lightbox Modal */
 .lightbox-modal{position:fixed;inset:0;background:rgba(2,6,23,.85);backdrop-filter:blur(4px);z-index:3000;display:none;align-items:center;justify-content:center;padding:1rem}
 .lightbox-modal.open{display:flex}
 .lightbox-dialog{background:#fff;max-width:760px;width:100%;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.45);animation:popIn .22s ease}
@@ -118,7 +116,6 @@ img{display:block;max-width:100%}
 .download-meta p{margin:.15rem 0}
 .helper-note{font-size:.82rem;color:#64748b;margin:.55rem 0 0}
 
-/* Stats counter bar */
 .stats-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:.85rem;margin-top:1.25rem}
 .stat-box{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:.95rem .75rem;text-align:center;box-shadow:0 2px 8px rgba(0,0,0,.04)}
 .stat-num{font-size:1.65rem;font-weight:800;color:#023e8a;line-height:1.1}
@@ -142,7 +139,6 @@ img{display:block;max-width:100%}
 .whatsapp-badge{display:inline-flex;align-items:center;gap:.35rem;background:#dcfce7;color:#15803d!important;padding:.4rem .8rem;border-radius:6px;font-weight:700;font-size:.88rem;margin-top:.3rem;border:1px solid #86efac}
 .whatsapp-badge:hover{background:#bbf7d0;text-decoration:none!important}
 
-/* Quick Estimator Box */
 .estimator-box{margin-top:1.15rem;padding:1rem;background:#f8fafc;border:1px solid #cbd5e1;border-radius:8px}
 .estimator-box h4{margin:0 0 .5rem;color:#03045e;font-size:.96rem}
 .estimate-result{background:#e0f2fe;color:#0369a1;padding:.55rem .75rem;border-radius:6px;font-weight:700;font-size:.88rem;margin-top:.25rem}
@@ -155,11 +151,9 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:#00b4d8;box-sh
 .form-status{margin-top:.65rem;padding:.55rem .75rem;border-radius:6px;font-size:.88rem;font-weight:600;background:#dcfce7;color:#15803d;border:1px solid #86efac;display:none}
 .form-status.error{background:#fee2e2;color:#b91c1c;border-color:#fca5a5}
 
-/* Scroll reveal helper */
 .reveal{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
 .reveal.in-view{opacity:1;transform:translateY(0)}
 
-/* Floating WhatsApp button */
 .floating-wa{position:fixed;right:18px;bottom:52px;z-index:950;background:#25D366;color:#fff;text-decoration:none;font-weight:700;font-size:.88rem;padding:.65rem 1rem;border-radius:999px;box-shadow:0 8px 20px rgba(37,211,102,.42);display:inline-flex;align-items:center;gap:.4rem;transition:transform .2s ease,background .2s ease}
 .floating-wa:hover{background:#1ebe5d;transform:translateY(-2px) scale(1.02)}
 
@@ -623,6 +617,15 @@ footer a:hover{text-decoration:underline}
 
   /* Scroll reveal & animated counters */
   const revealEls=document.querySelectorAll(".reveal");
+  function revealVisible(){
+    const vh=window.innerHeight||document.documentElement.clientHeight;
+    revealEls.forEach(function(el){
+      const rect=el.getBoundingClientRect();
+      if(rect.top<vh*0.95){
+        el.classList.add("in-view");
+      }
+    });
+  }
   if("IntersectionObserver" in window){
     const revObs=new IntersectionObserver(function(entries){
       entries.forEach(function(entry){
@@ -631,8 +634,10 @@ footer a:hover{text-decoration:underline}
           revObs.unobserve(entry.target);
         }
       });
-    },{threshold:0.12});
+    },{threshold:0.05});
     revealEls.forEach(function(el){revObs.observe(el);});
+    window.addEventListener("scroll",revealVisible,{passive:true});
+    revealVisible();
   }else{
     revealEls.forEach(function(el){el.classList.add("in-view");});
   }
@@ -660,7 +665,7 @@ footer a:hover{text-decoration:underline}
   if(statsGrid&&"IntersectionObserver" in window){
     const statObs=new IntersectionObserver(function(entries){
       if(entries[0].isIntersecting){animateStats();statObs.disconnect();}
-    },{threshold:0.3});
+    },{threshold:0.2});
     statObs.observe(statsGrid);
   }else{
     animateStats();
@@ -695,38 +700,73 @@ footer a:hover{text-decoration:underline}
     typedEl.textContent=roles[0];
   }
 
-  /* Smart multi-candidate image loader */
+  /* Robust Image Candidate & Fallback Loader + Console Debugger */
   function buildSvgFallback(label){
     const safe=String(label||"ICT Solutions").replace(/[<>&"]/g,"");
-    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#03045e"/><stop offset="100%" stop-color="#0077b6"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#e0f2fe" font-family="system-ui,sans-serif" font-size="32" font-weight="700">'+safe+'</text></svg>';
+    const svg='<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#03045e"/><stop offset="100%" stop-color="#0077b6"/></linearGradient></defs><rect width="800" height="450" fill="url(#g)"/><text x="50%" y="46%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="system-ui,sans-serif" font-size="30" font-weight="700">'+safe+'</text><text x="50%" y="58%" dominant-baseline="middle" text-anchor="middle" fill="#7dd3fc" font-family="system-ui,sans-serif" font-size="16">Fallback Placeholder — Check ./assets/ filename</text></svg>';
     return "data:image/svg+xml;charset=UTF-8,"+encodeURIComponent(svg);
   }
 
-  document.querySelectorAll("img[data-candidates]").forEach(function(img){
-    const raw=(img.getAttribute("data-candidates")||"").split(",").map(function(s){return s.trim();}).filter(Boolean);
-    const fallback=img.getAttribute("data-fallback")||"";
-    const svgFallback=buildSvgFallback(img.getAttribute("data-svg-label")||img.alt);
-    const queue=raw.slice();
-    if(fallback)queue.push(fallback);
-    queue.push(svgFallback);
+  document.querySelectorAll("img").forEach(function(img, i){
+    const id=img.id||img.alt||("image-"+(i+1));
+    const initialSrc=(img.getAttribute("src")||"").trim();
+    const rawCandidates=(img.getAttribute("data-candidates")||"")
+      .split(",")
+      .map(function(s){return s.trim();})
+      .filter(Boolean);
+    const fallback=(img.getAttribute("data-fallback")||"").trim();
+    const svgFallback=buildSvgFallback(img.getAttribute("data-svg-label")||img.alt||id);
 
-    let idx=0;
-    function tryNext(){
-      if(idx>=queue.length)return;
-      const nextSrc=queue[idx++];
-      if(img.getAttribute("src")!==nextSrc){
-        img.src=nextSrc;
+    const queue=[];
+    rawCandidates.concat(fallback?[fallback]:[], [svgFallback]).forEach(function(url){
+      if(url && url!==initialSrc && queue.indexOf(url)===-1){
+        queue.push(url);
       }
+    });
+
+    let step=0;
+    function advanceQueue(){
+      if(step>=queue.length)return;
+      const nextUrl=queue[step++];
+      img.setAttribute("src",nextUrl);
     }
-    img.addEventListener("error",tryNext);
-    if(img.complete&&img.naturalWidth===0)tryNext();
-    if(img.id==="trainingSupportPhoto"){
-      const note=document.getElementById("ddImgDebugNote");
-      img.addEventListener("load",function(){
-        if(note)note.textContent="Loaded: "+img.currentSrc.split("/").pop().split("?")[0];
-      });
+
+    img.addEventListener("load",function(){
+      if(img.id==="trainingSupportPhoto"){
+        const note=document.getElementById("ddImgDebugNote");
+        if(note){
+          const current=img.currentSrc||img.getAttribute("src")||"";
+          const isSvg=current.startsWith("data:image/svg+xml");
+          const mode=isSvg?"SVG Fallback":(current.startsWith("http")?"Remote/GitHub":"Local ./assets/");
+          const fileName=isSvg?"Placeholder":decodeURIComponent(current.split("/").pop().split("?")[0]||"image");
+          note.textContent="Source: "+mode+" — "+fileName+" ("+img.naturalWidth+"x"+img.naturalHeight+")";
+        }
+      }
+    });
+
+    img.addEventListener("error",function(){
+      advanceQueue();
+    });
+
+    if(img.complete&&img.naturalWidth===0){
+      advanceQueue();
     }
   });
+
+  window.debugImages=function(){
+    const rows=Array.from(document.querySelectorAll("img")).map(function(img){
+      const srcNow=img.currentSrc||img.getAttribute("src")||"";
+      return {
+        alt: img.alt||img.id||"(no alt)",
+        loaded: img.complete && img.naturalWidth>0,
+        size: img.naturalWidth+"x"+img.naturalHeight,
+        type: srcNow.startsWith("data:image/svg+xml")?"SVG Fallback":(srcNow.startsWith("http")?"Remote/GitHub":"Local Relative"),
+        src: srcNow.startsWith("data:image/svg+xml")?"[SVG Fallback]":srcNow
+      };
+    });
+    console.table(rows);
+    return rows;
+  };
 
   /* Hero slideshow with captions */
   const slides=Array.from(document.querySelectorAll("#heroSlideshow .slide-img"));
